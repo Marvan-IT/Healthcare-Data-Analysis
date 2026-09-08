@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Excel / Power BI lock and temp files
+~$*.xlsx
+~$*.pbix
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db

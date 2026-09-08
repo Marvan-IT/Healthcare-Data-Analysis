@@ -1,5 +1,5 @@
--- CREATE DATABASE HEALTHCARE_DB
-SELECT * FROM healthcare_dataset_cleaned
+-- CREATE DATABASE HEALTHCARE_DB;
+SELECT * FROM healthcare_dataset_cleaned;
 
 SELECT * FROM [dbo].[healthcare_dataset_cleaned]
 WHERE Billing_Amount IS NULL;
@@ -8,7 +8,7 @@ UPDATE healthcare_dataset_cleaned
 SET Billing_Amount = 0
 WHERE Billing_Amount IS NULL;
 
--- How many columns?
+-- How many rows?
 SELECT COUNT(*) AS total_records FROM healthcare_dataset_cleaned;
 
 
@@ -61,18 +61,12 @@ GROUP BY Insurance_Provider
 ORDER BY total_billed DESC;
 
 -- Top 5 Doctors by Total Billing
-SELECT Doctor, ROUND(SUM(Billing_Amount), 2) AS total_billing
+SELECT TOP 5 Doctor, ROUND(SUM(Billing_Amount), 2) AS total_billing
 FROM healthcare_dataset_cleaned
 GROUP BY Doctor
-ORDER BY total_billing DESC
--- LIMIT 5;
+ORDER BY total_billing DESC;
 
--- Highest Paying Patients
-SELECT [Name], Medical_Condition, Billing_Amount, Hospital
+-- Top 10 Highest Billed Patients
+SELECT TOP 10 [Name], Medical_Condition, Billing_Amount, Hospital
 FROM healthcare_dataset_cleaned
-ORDER BY Billing_Amount DESC
--- LIMIT 10;
-
-
-
-
+ORDER BY Billing_Amount DESC;
